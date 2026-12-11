@@ -13,32 +13,32 @@
 
 ```bash
 # Web 版 profile
-dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.1/dsh-lynx-0.1.1.tgz
+dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
 
 # 桌面端 profile
-dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.1/dsh-lynx-0.1.1.tgz
+dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
 ```
 
 > **如果本机提示找不到 `dsh` 命令**（常见于仅安装 DeepSeek Harness 桌面端的 Windows 环境），可以直接改用 `npx` 执行，或在 DeepSeek Harness 客户端插件页 / 对话框中直接粘贴上面的 `.tgz` 下载链接安装：
 >
 > ```bash
-> npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.1/dsh-lynx-0.1.1.tgz
+> npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
 > ```
 
 安装完成后重启 DeepSeek Harness，左侧栏即可看到 **LYNX** 入口。
 
 ### 方式二：下载后本地安装
 
-1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.1.tgz`；
+1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.2.tgz`；
 2. 执行：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-lynx-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-lynx-0.1.2.tgz
 ```
 
 ### 升级
 
-有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.1`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
+有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.2`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
 
 ```bash
 dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v<version>/dsh-lynx-<version>.tgz
@@ -52,16 +52,17 @@ dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/re
 
 | 版本 | 发布日期 | 说明 |
 | --- | --- | --- |
-| **0.1.1** | 2026-12-11 | 串口断开后切入只读历史态（隐藏输入光标、雾灰区分、时间戳断开分隔线）、串口/SSH 工具栏新增「清屏」、重构终端内置 `<kbd>` 快捷键状态底栏，优化发行包脱敏元数据 |
+| **0.1.2** | 2026-12-11 | 全志 FEL 原厂驱动检测与一键安装（支持 AI 自动引导与离线导入）、macOS 跨平台原生适配、彻底消除串口后台卡顿与多行突发输出误暂停、实时 `RX / TX` 流量显示、串口锚点选择器、崩溃页一键恢复与本地脱敏诊断日志 |
+| 0.1.1 | 2026-12-11 | 串口断开后切入只读历史态（隐藏输入光标、雾灰区分、时间戳断开分隔线）、串口/SSH 工具栏新增「清屏」、重构终端内置 `<kbd>` 快捷键状态底栏，优化发行包脱敏元数据 |
 | 0.1.0 | 2026-12-11 | 首个官方发行版：板卡与多文档站管理、全志 FEL/FES 烧录、共享串口、独立 SSH 终端、WSL/远程 SDK 联动 |
 
 每个发行包的 SHA-256 记录在对应 Release 的说明里，可下载后自行校验：
 
 ```bash
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\dsh-lynx-0.1.1.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-lynx-0.1.2.tgz
 # macOS / Linux
-shasum -a 256 dsh-lynx-0.1.1.tgz
+shasum -a 256 dsh-lynx-0.1.2.tgz
 ```
 
 ---
