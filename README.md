@@ -1,0 +1,97 @@
+# LYNX (`dsh-lynx`) 发行仓库
+
+面向 **DeepSeek Harness** 的嵌入式硬件 AI 工作台插件：板卡建档、多文档站点检索、全志一键烧录（OpenixCLI FEL/FES）、人机共享串口、独立 SSH 终端，以及本地 / WSL / 远程 SDK 开发环境联动。
+
+> 本仓库**只存放编译后的官方发行包**（`dsh-lynx-<version>.tgz`）、安装说明与问题反馈。
+> 插件源码位于私有仓库，不对外分发；发行包内不含 `src/` 源码、测试与 sourcemap。
+
+---
+
+## 安装
+
+### 方式一：一条命令安装（推荐）
+
+```bash
+# Web 版 profile
+dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.0/dsh-lynx-0.1.0.tgz
+
+# 桌面端 profile
+dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.0/dsh-lynx-0.1.0.tgz
+```
+
+安装完成后重启 DeepSeek Harness，左侧栏即可看到 **LYNX** 入口。
+
+### 方式二：下载后本地安装
+
+1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.0.tgz`；
+2. 执行：
+
+```bash
+dsh plugin --profile desktop add ./dsh-lynx-0.1.0.tgz
+```
+
+### 升级
+
+有新版本时，把上面的 `v0.1.0` / `0.1.0` 换成新版本号重装即可；推荐先卸载再安装：
+
+```bash
+dsh plugin --profile desktop rm dsh-lynx
+dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.0/dsh-lynx-0.1.0.tgz
+```
+
+升级只替换插件代码，**不会覆盖** `~/.dsh/lynx/config/` 里的板卡配置、工具链与凭据。
+
+---
+
+## 版本记录
+
+| 版本 | 发布日期 | 说明 |
+| --- | --- | --- |
+| 0.1.0 | 2026-12-11 | 首个官方发行版：板卡与多文档站管理、全志 FEL/FES 烧录、共享串口、独立 SSH 终端、WSL/远程 SDK 联动 |
+
+每个发行包的 SHA-256 记录在对应 Release 的说明里，可下载后自行校验：
+
+```bash
+# Windows PowerShell
+Get-FileHash -Algorithm SHA256 .\dsh-lynx-0.1.0.tgz
+# macOS / Linux
+shasum -a 256 dsh-lynx-0.1.0.tgz
+```
+
+---
+
+## 系统要求
+
+- **DeepSeek Harness 0.2.x 及以上**（自定义插件 / 插件索引能力）
+- Windows 10/11、macOS 或 Linux；串口桥接在 Windows 上依赖系统 PowerShell
+- 烧录链路所需工具（OpenixCLI、ADB）由插件在自身工具链目录内自动下载并做 SHA-256 校验，**不写入系统 PATH**
+- 可选：本机已安装 `gh` 时可直接使用 GitHub 任务集成
+
+---
+
+## 许可
+
+闭源商业软件，包内 `license` 字段为 `UNLICENSED`：
+
+- 允许终端用户在 DeepSeek Harness 中安装并使用 DshanPI 官方发行的**编译包**；
+- 禁止再分发、反编译、修改或商业再授权；
+- 第三方组件 **xterm.js** 采用 MIT 许可，声明见包内 `vendor/LICENSE`。
+
+© 2026 DshanPI (100ask). All rights reserved.
+
+---
+
+## 问题反馈
+
+请在本仓库 [Issues](https://github.com/dshanpi/dsh-lynx-releases/issues) 提交，并附上：
+
+- DeepSeek Harness 版本与插件版本
+- 操作系统版本
+- 复现步骤与相关日志（LYNX 面板日志 / 烧录输出）
+
+---
+
+## 相关链接
+
+- 东山Π 官方文档站：<https://dshanpi.100ask.net/>
+- 插件使用手册与发版说明随发行包内的 `README.md` 提供
