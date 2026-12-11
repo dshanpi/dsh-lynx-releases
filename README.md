@@ -90,7 +90,6 @@ shasum -a 256 dsh-lynx-0.1.0.tgz
 
 ---
 
-## 相关链接
+## 使用手册
 
-- 东山Π 官方文档站：<https://dshanpi.100ask.net/>
-- 插件使用手册与发版说明随发行包内的 `README.md` 提供
+插件使用手册与发版说明随发行包内的 `README.md` 提供。
