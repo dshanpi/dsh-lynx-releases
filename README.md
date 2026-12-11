@@ -32,11 +32,10 @@ dsh plugin --profile desktop add ./dsh-lynx-0.1.0.tgz
 
 ### 升级
 
-有新版本时，把上面的 `v0.1.0` / `0.1.0` 换成新版本号重装即可；推荐先卸载再安装：
+有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.1`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
 
 ```bash
-dsh plugin --profile desktop rm dsh-lynx
-dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.0/dsh-lynx-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v<version>/dsh-lynx-<version>.tgz
 ```
 
 升级只替换插件代码，**不会覆盖** `~/.dsh/lynx/config/` 里的板卡配置、工具链与凭据。
