@@ -1,6 +1,6 @@
 # LYNX (`dsh-lynx`) 发行仓库
 
-面向 **DeepSeek Harness** 的嵌入式硬件 AI 工作台插件：板卡建档、多文档站点检索、全志一键烧录（OpenixCLI FEL/FES）、人机共享串口、独立 SSH 终端，以及本地 / WSL / 远程 SDK 开发环境联动。
+面向 **DeepSeek Harness** 的嵌入式硬件 AI 工作台插件：板卡建档、多文档站点检索、全志一键烧录（OpenixCLI FEL/FES）、人机共享多路并排串口（支持异构双核同时调试）、独立 SSH 终端，以及本地 / WSL / 远程 SDK 开发环境联动。
 
 > 本仓库**只存放编译后的官方发行包**（`dsh-lynx-<version>.tgz`）、安装说明与问题反馈。
 > 插件源码位于私有仓库，不对外分发；发行包内不含 `src/` 源码、测试与 sourcemap。
@@ -13,32 +13,32 @@
 
 ```bash
 # Web 版 profile
-dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
+dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
 
 # 桌面端 profile
-dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
+dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
 ```
 
 > **如果本机提示找不到 `dsh` 命令**（常见于仅安装 DeepSeek Harness 桌面端的 Windows 环境），可以直接改用 `npx` 执行，或在 DeepSeek Harness 客户端插件页 / 对话框中直接粘贴上面的 `.tgz` 下载链接安装：
 >
 > ```bash
-> npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.2/dsh-lynx-0.1.2.tgz
+> npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
 > ```
 
 安装完成后重启 DeepSeek Harness，左侧栏即可看到 **LYNX** 入口。
 
 ### 方式二：下载后本地安装
 
-1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.2.tgz`；
+1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.3.tgz`；
 2. 执行：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-lynx-0.1.2.tgz
+dsh plugin --profile desktop add ./dsh-lynx-0.1.3.tgz
 ```
 
 ### 升级
 
-有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.2`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
+有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.3`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
 
 ```bash
 dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v<version>/dsh-lynx-<version>.tgz
@@ -52,7 +52,8 @@ dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/re
 
 | 版本 | 发布日期 | 说明 |
 | --- | --- | --- |
-| **0.1.2** | 2026-12-11 | 全志 FEL 原厂驱动检测与一键安装（支持 AI 自动引导与离线导入）、macOS 跨平台原生适配、彻底消除串口后台卡顿与多行突发输出误暂停、实时 `RX / TX` 流量显示、串口锚点选择器、崩溃页一键恢复与本地脱敏诊断日志 |
+| **0.1.3** | 2026-12-15 | 支持异构多核多路串口（单板最多 4 路同时打开，并排分屏 / 单窗标签一键切换，物理端口冲突防护，AI `lynx_serial_*` 工具按通道 ID/角色名读写与单路关闭，解决 #3）；修复深浅主题切换及 Wallpaper Engine 等半透明深色模式下终端输出区域全白的问题（解决 #2） |
+| 0.1.2 | 2026-12-11 | 全志 FEL 原厂驱动检测与一键安装（支持 AI 自动引导与离线导入）、macOS 跨平台原生适配、彻底消除串口后台卡顿与多行突发输出误暂停、实时 `RX / TX` 流量显示、串口锚点选择器、崩溃页一键恢复与本地脱敏诊断日志 |
 | 0.1.1 | 2026-12-11 | 串口断开后切入只读历史态（隐藏输入光标、雾灰区分、时间戳断开分隔线）、串口/SSH 工具栏新增「清屏」、重构终端内置 `<kbd>` 快捷键状态底栏，优化发行包脱敏元数据 |
 | 0.1.0 | 2026-12-11 | 首个官方发行版：板卡与多文档站管理、全志 FEL/FES 烧录、共享串口、独立 SSH 终端、WSL/远程 SDK 联动 |
 
@@ -60,9 +61,9 @@ dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/re
 
 ```bash
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\dsh-lynx-0.1.2.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-lynx-0.1.3.tgz
 # macOS / Linux
-shasum -a 256 dsh-lynx-0.1.2.tgz
+shasum -a 256 dsh-lynx-0.1.3.tgz
 ```
 
 ---
