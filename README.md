@@ -9,7 +9,22 @@
 
 ## 安装
 
-### 方式一：一条命令安装（推荐）
+### 方式一：在 DeepSeek Harness 界面中安装（推荐，无需命令行）
+
+1. 打开 DeepSeek Harness，点击左侧栏的 **插件**。
+2. 点击页面右上角的 **添加插件**。
+3. 在 **包名或地址** 输入框中粘贴当前版本的 `.tgz` 下载链接：
+
+   ```text
+   https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
+   ```
+
+4. 点击 **安装**，按提示确认并等待安装完成。
+5. 安装完成后点击 **立即启用**。如果界面提示需要重启 DeepSeek Harness，请重启；左侧栏出现 **LYNX** 入口后即可使用。
+
+> **提示：**「安装源」只影响按 npm 包名安装；通过 `.tgz` 链接安装时无需更改安装源。如果本机无法访问 GitHub，请先下载 `.tgz` 文件，再在 **添加插件** 中填写该文件的本地绝对路径。
+
+### 方式二：命令行安装
 
 ```bash
 # Web 版 profile
@@ -17,17 +32,12 @@ dsh plugin --profile web add https://github.com/dshanpi/dsh-lynx-releases/releas
 
 # 桌面端 profile
 dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
+
+# 若本机未将 dsh 加入全局 PATH，可使用 npx
+npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
 ```
 
-> **如果本机提示找不到 `dsh` 命令**（常见于仅安装 DeepSeek Harness 桌面端的 Windows 环境），可以直接改用 `npx` 执行，或在 DeepSeek Harness 客户端插件页 / 对话框中直接粘贴上面的 `.tgz` 下载链接安装：
->
-> ```bash
-> npx @deepseek-ai/dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v0.1.3/dsh-lynx-0.1.3.tgz
-> ```
-
-安装完成后重启 DeepSeek Harness，左侧栏即可看到 **LYNX** 入口。
-
-### 方式二：下载后本地安装
+### 方式三：下载后通过命令行本地安装
 
 1. 在 [Releases](https://github.com/dshanpi/dsh-lynx-releases/releases) 页面下载 `dsh-lynx-0.1.3.tgz`；
 2. 执行：
@@ -38,7 +48,9 @@ dsh plugin --profile desktop add ./dsh-lynx-0.1.3.tgz
 
 ### 升级
 
-有新版本时，把下面命令里的 `<version>` 换成新版本号（例如 `0.1.3`）重新安装即可；也可以在 DeepSeek Harness 的「插件」界面里卸载后重新安装。
+有新版本时，请先在 DeepSeek Harness 的 **插件** 页面卸载旧版本，再按方式一粘贴新版本的 `.tgz` 下载链接安装。
+
+也可以在命令行中把下面命令里的 `<version>` 换成新版本号（例如 `0.1.3`）重新安装：
 
 ```bash
 dsh plugin --profile desktop add https://github.com/dshanpi/dsh-lynx-releases/releases/download/v<version>/dsh-lynx-<version>.tgz
